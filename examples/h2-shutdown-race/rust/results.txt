@@ -1,0 +1,289 @@
+Actual process output from the Rust client shutdown comparison.
+Each section identifies its workload and build. Both rows retain their base version numbers.
+The stock binary uses published crates. Other binaries include one named control patch.
+Within each section, non-empty stderr (one line per event) follows stdout.
+Fresh-runtime pilots precede the final resident-runtime design; their results are not pooled.
+
+[exploratory fresh-runtime / stock / get]
+workload=Get trials_per_client=2000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=2000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=2000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[exploratory fresh-runtime / stock / connect]
+workload=Connect trials_per_client=2000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=2000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=2000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[initial / stock / connect]
+workload=Connect trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[initial / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4998 local_only_timeout=0 peer_only_timeout=0 both_timeout=2 dispatch_timeouts=0 errors=0
+trial=857 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=2494 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[initial / stock / drained]
+workload=Drained trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 1 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4999 local_only_timeout=0 peer_only_timeout=0 both_timeout=1 dispatch_timeouts=0 errors=0
+trial=2370 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[confirm / block 1 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 1 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 2 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 2 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 2 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4999 local_only_timeout=0 peer_only_timeout=0 both_timeout=1 dispatch_timeouts=0 errors=0
+trial=3101 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[confirm / block 3 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 3 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4999 local_only_timeout=0 peer_only_timeout=0 both_timeout=1 dispatch_timeouts=0 errors=0
+trial=3905 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[confirm / block 3 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 4 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4999 local_only_timeout=0 peer_only_timeout=0 both_timeout=1 dispatch_timeouts=0 errors=0
+trial=1261 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[confirm / block 4 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[confirm / block 4 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 1 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4999 local_only_timeout=0 peer_only_timeout=0 both_timeout=1 dispatch_timeouts=0 errors=0
+trial=4590 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[validation / block 1 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 1 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 2 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 2 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 2 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4997 local_only_timeout=0 peer_only_timeout=0 both_timeout=3 dispatch_timeouts=0 errors=0
+trial=2556 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=2965 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=3012 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[validation / block 3 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 3 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 3 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 4 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 4 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 4 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 5 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 5 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 5 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4999 local_only_timeout=0 peer_only_timeout=0 both_timeout=1 dispatch_timeouts=0 errors=0
+trial=1077 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[validation / block 6 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 6 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 6 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 7 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4998 local_only_timeout=0 peer_only_timeout=0 both_timeout=2 dispatch_timeouts=0 errors=0
+trial=294 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=908 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[validation / block 7 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 7 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 8 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 8 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 8 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4997 local_only_timeout=0 peer_only_timeout=0 both_timeout=3 dispatch_timeouts=0 errors=0
+trial=4061 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=4161 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=4334 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[validation / block 9 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 9 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 9 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 10 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 10 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 10 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 11 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 11 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 11 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 12 / hyper-repoll / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+
+[validation / block 12 / stock / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=4997 local_only_timeout=0 peer_only_timeout=0 both_timeout=3 dispatch_timeouts=0 errors=0
+trial=196 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=2438 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+trial=3334 client=New tcp_dropped=false peer_ended=false dispatch_ended=true
+
+[validation / block 12 / h2-956 / get]
+workload=Get trials_per_client=5000 workers=4 close_deadline_ms=1000
+hyper0.14.30/h2-0.3.26 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0
+hyper1.8.1/h2-0.4.13 closed=5000 local_only_timeout=0 peer_only_timeout=0 both_timeout=0 dispatch_timeouts=0 errors=0

@@ -1,0 +1,18 @@
+[package]
+name = "hyper-close-comparison"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+bytes = "1"
+h2-old = { package = "h2", version = "=0.3.26" }
+h2-server = { package = "h2", version = "=0.4.13" }
+http1 = { package = "http", version = "1" }
+http-body-util = "0.1"
+hyper-old = { package = "hyper", version = "=0.14.30", features = ["client", "http2", "runtime"] }
+hyper-new = { package = "hyper", version = "=1.8.1", features = ["client", "http2"] }
+hyper-util = { version = "=0.1.19", features = ["tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "io-util", "sync", "time"] }
