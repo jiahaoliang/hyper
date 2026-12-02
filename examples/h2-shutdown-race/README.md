@@ -2,7 +2,7 @@
 
 **审查日期：2026-12-01。比较对象：Hyper 0.14.30 + h2 0.3.26，以及 Hyper 1.8.1 + h2 0.4.13。**
 
-> 初级程序员 / 快速阅读入口：[精简通俗版总结](SUMMARY.md)
+> English: [README.en.md](README.en.md) · 初级程序员 / 快速阅读入口：[精简通俗版总结](SUMMARY.md)
 
 ## Rust 端到端实验
 
